@@ -141,8 +141,14 @@
         <div class="text-center mb-4">
             <div class="brand-icon">🌱</div>
             <h2 class="brand-title mb-1">KrishiHat</h2>
-            <h4 class="fw-bold mt-3">Welcome Back!</h4>
-            <p class="subtitle mb-0">আপনার অ্যাকাউন্টে লগইন করুন</p>
+            <h4 class="fw-bold mt-3">
+                {{ request('as') === 'admin' ? 'অ্যাডমিন লগইন' : 'Welcome Back!' }}
+            </h4>
+            <p class="subtitle mb-0">
+                {{ request('as') === 'admin'
+                    ? 'অ্যাডমিন অ্যাকাউন্টের ইমেইল এবং পাসওয়ার্ড ব্যবহার করুন'
+                    : 'আপনার অ্যাকাউন্টে লগইন করুন' }}
+            </p>
         </div>
 
         @if ($errors->any())
@@ -158,21 +164,6 @@
                 {{ session('success') }}
             </div>
         @endif
-
-        <div class="card bg-light border-success-subtle mb-4 p-3 rounded-3">
-            <span class="small fw-bold text-success mb-2 d-block text-center">⚡ ল্যাব পরীক্ষার জন্য ১-ক্লিকে সরাসরি লগইন করুন:</span>
-            <div class="d-grid gap-2">
-                <a href="{{ route('demo-login', 'buyer') }}" class="btn btn-outline-success btn-sm fw-bold">
-                    🛒 ক্রেতা হিসেবে লগইন (Karim Buyer) →
-                </a>
-                <a href="{{ route('demo-login', 'farmer') }}" class="btn btn-outline-primary btn-sm fw-bold">
-                    🌾 কৃষক হিসেবে লগইন (Mokbul Farmer) →
-                </a>
-                <a href="{{ route('demo-login', 'admin') }}" class="btn btn-outline-dark btn-sm fw-bold">
-                    🛡️ অ্যাডমিন হিসেবে লগইন (Admin) →
-                </a>
-            </div>
-        </div>
 
         <form action="{{ route('login.store') }}" method="POST">
             @csrf
