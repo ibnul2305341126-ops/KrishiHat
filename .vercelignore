@@ -10,3 +10,5 @@ storage/framework/sessions/*
 storage/framework/views/*
 tests
 database/data
+database/*.sqlite
+database/backups
